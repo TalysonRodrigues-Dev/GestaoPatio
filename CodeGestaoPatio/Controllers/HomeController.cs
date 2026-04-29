@@ -26,27 +26,33 @@ public class HomeController : Controller
     [HttpPost]
     public IActionResult Validar(OperacaoPatioRequest request)
     {
-    if (request.ExigeNota && !request.TemNota)
-    {
-        return Ok(new
-        {
-            status = "BLOQUEADO",
-            motivo = "Operação exige nota fiscal",
-            tipoOperacao = request.TipoOperacao
-        });
-    }
+        OperacaoPatioResponse resposta;
 
-    return Ok(new
-    {
-        status = "LIBERADO",
-        motivo = "Operação liberada",
-        tipoOperacao = request.TipoOperacao
-    });
+        if (request.ExigeNota && !request.TemNota)
+        {
+            resposta = new OperacaoPatioResponse
+            {
+                Status = "BLOQUEADO",
+                Motivo = "Operação exige nota fiscal",
+                TipoOperacao = request.TipoOperacao
+            };
+        }
+        else
+        {
+            resposta = new OperacaoPatioResponse
+            {
+                Status = "LIBERADO",
+                Motivo = "Operação liberada",
+                TipoOperacao = request.TipoOperacao
+            };
+        }
+
+        return View("Resultado", resposta);
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-    }       
+    }
 }
