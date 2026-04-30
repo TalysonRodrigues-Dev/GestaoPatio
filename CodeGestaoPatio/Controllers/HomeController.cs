@@ -28,6 +28,28 @@ public class HomeController : Controller
     {
         OperacaoPatioResponse resposta;
 
+        if (request.TipoOperacao == "TEST_DRIVE")
+        {
+            if (!request.TemCNH || !request.Autorizado)
+            {
+                resposta = new OperacaoPatioResponse
+                {
+                    Status = "BLOQUEADO",
+                    Motivo = "Condutor não autorizado ou sem CNH",
+                    TipoOperacao = request.TipoOperacao
+                };
+            }
+            else
+            {
+                    resposta = new OperacaoPatioResponse
+                    {
+                        Status = "LIBERADO",
+                        Motivo = "Condutor autorizado e com CNH válida",
+                        TipoOperacao = request.TipoOperacao
+                    };
+            }
+                return View("Resultado", resposta);
+        }
         if (request.ExigeNota && !request.TemNota)
         {
             resposta = new OperacaoPatioResponse
