@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using CodeGestaoPatio.Models;
+using CodeGestaoPatio.Services;
 
 namespace CodeGestaoPatio.Controllers;
 
@@ -26,33 +27,12 @@ public class HomeController : Controller
     [HttpPost]
     public IActionResult Validar(OperacaoPatioRequest request)
     {
-        OperacaoPatioResponse resposta;
+    var service = new OperacaoService();
+    var resposta = service.Validar(request);
 
-        var resposta = ValidarTestDrive(request);
-            return View("Resultado", resposta);
-        
-        if (request.ExigeNota && !request.TemNota)
-        {
-            resposta = new OperacaoPatioResponse
-            {
-                Status = "BLOQUEADO",
-                Motivo = "Operação exige nota fiscal",
-                TipoOperacao = request.TipoOperacao
-            };
-        }
-        else
-        {
-            resposta = new OperacaoPatioResponse
-            {
-                Status = "LIBERADO",
-                Motivo = "Operação liberada",
-                TipoOperacao = request.TipoOperacao
-            };
-        }
-
-        return View("Resultado", resposta);
+    return View("Resultado", resposta);
     }
-
+    
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
