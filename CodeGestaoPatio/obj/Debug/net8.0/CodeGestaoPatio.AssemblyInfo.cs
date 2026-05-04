@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CodeGestaoPatio")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d9dde4601a5166fd53e55cb8fdd2342279afd09f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8b16d1eda3b7c84ab6b1443d19141050c9def5d2")]
 [assembly: System.Reflection.AssemblyProductAttribute("CodeGestaoPatio")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CodeGestaoPatio")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

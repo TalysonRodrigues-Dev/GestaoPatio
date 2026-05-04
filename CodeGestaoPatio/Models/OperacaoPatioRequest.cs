@@ -1,11 +1,14 @@
+using Microsoft.Net.Http.Headers;
+
 namespace CodeGestaoPatio.Models;
 
 public class OperacaoPatioRequest
 {
     public string Placa { get; set; } = string.Empty;
-    public bool TemCNH { get; set; }
-    public bool Autorizado { get; set; }
+    public bool AutorizadoDms { get; set; }
+    public bool ChecklistConcluido { get; set; }
+    public string NumeroNota { get; set; } = string.Empty;
+    public string Chassi { get; set; } = string.Empty;
     public bool ExigeNota { get; set; }
-    public bool TemNota {get; set; }
-    public string TipoOperacao {get; set; } = string.Empty;
+    public TipoOperacao TipoOperacao {get; set; }
 }

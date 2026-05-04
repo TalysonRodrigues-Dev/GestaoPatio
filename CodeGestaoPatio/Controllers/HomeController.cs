@@ -27,12 +27,21 @@ public class HomeController : Controller
     [HttpPost]
     public IActionResult Validar(OperacaoPatioRequest request)
     {
-    var service = new OperacaoService();
-    var resposta = service.Validar(request);
+        if (!ModelState.IsValid)
+        {
+            return View("Resultado", new OperacaoPatioResponse
+            {
+                Status = "BLOQUEADO",
+                Motivo = "Tipo de operação inválido",
+                TipoOperacao = request.TipoOperacao.ToString()
+            });
+        }
+        var service = new OperacaoService();
+        var resposta = service.Validar(request);
 
-    return View("Resultado", resposta);
+        return View("Resultado", resposta);
     }
-    
+
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
