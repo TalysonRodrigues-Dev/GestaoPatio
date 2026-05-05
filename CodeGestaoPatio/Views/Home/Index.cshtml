@@ -1,39 +1,35 @@
-﻿<h2>Validação de Operação</h2>
+﻿<h2>Validação por Placa</h2>
 
 <form action="/Home/Validar" method="post">
+    <input type="hidden" name="TipoOperacao" value="SAIDA_TEST_DRIVE" />
+
     <div>
         <label>Placa:</label>
         <input type="text" name="Placa" />
     </div>
 
     <div>
-        <label>Tem CNH:</label>
-        <input type="checkbox" name="TemCNH" value="true" />
-    </div>
-
-    <div>
-        <label>Autorizado:</label>
-        <input type="checkbox" name="Autorizado" value="true" />
-    </div>
-
-    <div>
-        <label>Tipo de Operação:</label>
-        <select name="TipoOperacao">
-            <option value="">Selecione...</option>
-            <option value="SAIDA_TEST_DRIVE">Saída Test Drive</option>
-            <option value="ENTRADA_CEGONHA">Entrada Cegonha</option>
-        </select>
-    </div>
-
-    <div>
-        <label>Exige Nota:</label>
-        <input type="checkbox" name="ExigeNota" value="true" />
-    </div>
-
-    <div>
-        <label>Tem Nota:</label>
-        <input type="checkbox" name="TemNota" value="true" />
+        <label>Autorizado DMS:</label>
+        <input type="checkbox" name="AutorizadoDms" value="true" />
     </div>
 
     <button type="submit">Validar</button>
 </form>
+<script>
+    const select = document.getElementById("tipoOperacao");
+    const blocoTestDrive = document.getElementById("blocoTestDrive");
+    const blocoCegonha = document.getElementById("blocoCegonha");
+
+    select.addEventListener("change", function () {
+        blocoTestDrive.style.display = "none";
+        blocoCegonha.style.display = "none";
+
+        if (this.value === "SAIDA_TEST_DRIVE") {
+            blocoTestDrive.style.display = "block";
+        }
+
+        if (this.value === "ENTRADA_CEGONHA") {
+            blocoCegonha.style.display = "block";
+        }
+    });
+</script>

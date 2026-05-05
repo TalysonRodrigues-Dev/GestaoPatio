@@ -1,8 +1,21 @@
 @model CodeGestaoPatio.Models.OperacaoPatioResponse
+@using CodeGestaoPatio.Models
 
 <h2>Resultado da Validação</h2>
 
 <p><strong>Status:</strong> @Model.Status</p>
+@if (Model.Status == StatusOperacao.LIBERADO)
+{
+    <p style="color: green;"><strong>Status:</strong> @Model.Status</p>
+}
+else if (Model.Status == StatusOperacao.BLOQUEADO)
+{
+    <p style="color: red;"><strong>Status:</strong> @Model.Status</p>
+}
+else if (Model.Status == StatusOperacao.PENDENTE_ALOCACAO)
+{
+    <p style="color: orange;"><strong>Status:</strong> @Model.Status</p>
+}
 <p><strong>Motivo:</strong> @Model.Motivo</p>
 <p><strong>Tipo Operação:</strong> @Model.TipoOperacao</p>
 

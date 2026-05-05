@@ -1,0 +1,24 @@
+<h2>Entrada de Veículo - Cegonha</h2>
+
+<form action="/Home/Validar" method="post">
+
+    <input type="hidden" name="TipoOperacao" value="ENTRADA_CEGONHA" />
+
+    <div>
+        <label>Chassi:</label>
+        <input type="text" name="Chassi" />
+    </div>
+
+    <div>
+        <label>Número da Nota:</label>
+        <input type="text" name="NumeroNota" />
+    </div>
+
+    <div>
+        <label>Checklist concluído:</label>
+        <input type="checkbox" name="ChecklistConcluido" value="true" />
+    </div>
+
+    <button type="submit">Validar Entrada</button>
+
+</form>

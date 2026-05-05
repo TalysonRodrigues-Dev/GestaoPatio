@@ -18,20 +18,32 @@ public class HomeController : Controller
     {
         return View();
     }
-
-    public IActionResult Privacy()
+    public IActionResult EntradaCegonha()
     {
         return View();
     }
-
     [HttpPost]
     public IActionResult Validar(OperacaoPatioRequest request)
     {
         if (!ModelState.IsValid)
         {
+            var erros = ModelState.Values
+                .SelectMany(v => v.Errors)
+                .Select(e => e.ErrorMessage)
+                .ToList();
+
             return View("Resultado", new OperacaoPatioResponse
             {
-                Status = "BLOQUEADO",
+                Status = StatusOperacao.BLOQUEADO,
+                Motivo = string.Join(" | ", erros),
+                TipoOperacao = request.TipoOperacao.ToString()
+            });
+        }
+        if (!ModelState.IsValid)
+        {
+            return View("Resultado", new OperacaoPatioResponse
+            {
+                Status = StatusOperacao.BLOQUEADO,
                 Motivo = "Tipo de operação inválido",
                 TipoOperacao = request.TipoOperacao.ToString()
             });
