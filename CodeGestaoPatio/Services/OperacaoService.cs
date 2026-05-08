@@ -4,19 +4,56 @@ namespace CodeGestaoPatio.Services;
 
 public class OperacaoService
 {
-    private List<bool> vagas = new List<bool> { true, true, false, false };
-    private int BuscarVagaDisponivel()
+
+    private List<VagaPatio> vagas = new List<VagaPatio>();
+
+    public OperacaoService()
+    {
+        for (int i = 1; i <= 4; i++)
+        {
+            vagas.Add(new VagaPatio
+            {
+                Numero = i,
+                Ocupada = false
+            });
+        }
+    }
+
+    private int OcuparVagaDisponivel(string placa, string chassi)
     {
         for (int i = 0; i < vagas.Count; i++)
         {
-            if (!vagas[i])
+            if (!vagas[i].Ocupada)
             {
-                vagas[i] = true; // ocupa a vaga
-                return i + 1; // vaga 1, 2, 3...
+                vagas[i].Ocupada = true;
+                vagas[i].Placa = placa;
+                vagas[i].Chassi = chassi;
+
+                return vagas[i].Numero;
             }
         }
 
-        return -1; // não encontrou vaga
+        return -1;
+    }
+    private int LiberarVagaPorPlaca(string placa)
+    {
+        for (int i = 0; i < vagas.Count; i++)
+        {
+            if (placa == vagas[i].Placa)
+            {
+                vagas[i].Ocupada = false;
+                vagas[i].Placa = "";
+                vagas[i].Chassi = "";
+
+                return vagas[i].Numero; // para o loop aqui
+            }
+        }
+
+        return -1; // não encontrou a placa
+    }
+    public List<VagaPatio> ObterVagas()
+    {
+        return vagas;
     }
     public OperacaoPatioResponse Validar(OperacaoPatioRequest request)
     {
@@ -49,6 +86,7 @@ public class OperacaoService
         }
         if (!request.AutorizadoDms)
         {
+
             return new OperacaoPatioResponse
             {
                 Status = StatusOperacao.BLOQUEADO,
@@ -56,8 +94,9 @@ public class OperacaoService
                 TipoOperacao = request.TipoOperacao.ToString()
             };
         }
-
+        LiberarVagaPorPlaca(request.Placa);
         return new OperacaoPatioResponse
+
         {
             Status = StatusOperacao.LIBERADO,
             Motivo = "Operação autorizada para Test Drive",
@@ -77,7 +116,7 @@ public class OperacaoService
                 TipoOperacao = request.TipoOperacao.ToString()
             };
         }
-        var vaga = BuscarVagaDisponivel();
+        var vaga = OcuparVagaDisponivel("", request.Chassi);
 
         if (vaga == -1)
         {

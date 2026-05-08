@@ -22,6 +22,12 @@ public class HomeController : Controller
     {
         return View();
     }
+    public IActionResult Patio()
+    {
+        var service = new OperacaoService();
+        var vagas = service.ObterVagas();
+        return View(vagas);
+    }
     [HttpPost]
     public IActionResult Validar(OperacaoPatioRequest request)
     {
