@@ -26,7 +26,9 @@ public class HomeController : Controller
     {
         var service = new OperacaoService();
         var vagas = service.ObterVagas();
+        ViewBag.VeiculosSemVaga = service.ObterVeiculosSemVaga();
         return View(vagas);
+        
     }
     [HttpPost]
     public IActionResult Validar(OperacaoPatioRequest request)

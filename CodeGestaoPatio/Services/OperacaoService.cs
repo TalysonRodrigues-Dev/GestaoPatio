@@ -5,17 +5,23 @@ namespace CodeGestaoPatio.Services;
 public class OperacaoService
 {
 
-    private List<VagaPatio> vagas = new List<VagaPatio>();
+    private static List<VagaPatio> vagas = new List<VagaPatio>();
 
+    private static List<string> veiculosSemVaga = new List<string>();
+
+    private static string veiculoSelecionado = "";
     public OperacaoService()
     {
-        for (int i = 1; i <= 4; i++)
+        if (vagas.Count == 0)
         {
-            vagas.Add(new VagaPatio
+            for (int i = 1; i <= 10; i++)
             {
-                Numero = i,
-                Ocupada = false
-            });
+                vagas.Add(new VagaPatio
+                {
+                    Numero = i,
+                    Ocupada = false
+                });
+            }
         }
     }
 
@@ -135,4 +141,29 @@ public class OperacaoService
             TipoOperacao = request.TipoOperacao.ToString()
         };
     }
+    private bool RemoverDaVagaParaSemVagaPorPlaca(string placa)
+    {
+        for (int i = 0; i < vagas.Count; i++)
+        {
+            if (vagas[i].Placa == placa)
+            {
+                // guarda o veículo como “sem vaga”
+                veiculosSemVaga.Add(placa);
+
+                // libera a vaga
+                vagas[i].Ocupada = false;
+                vagas[i].Placa = "";
+                vagas[i].Chassi = "";
+
+                return true; // sucesso
+            }
+        }
+
+        return false; // não encontrou
+    }
+    public List<string> ObterVeiculosSemVaga()
+    {
+        return veiculosSemVaga;
+    }
+  
 }

@@ -5,29 +5,51 @@
 
 <div style="display: flex; flex-wrap: wrap; gap: 10px;">
 
-@foreach (var vaga in Model)
-{
-    <div style="
-        width: 120px;
-        height: 120px;
-        background-color: @(vaga.Ocupada ? "red" : "green");
-        color: white;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        border-radius: 8px;
-        font-weight: bold;
-    ">
-        <div>Vaga @vaga.Numero</div>
+    @foreach (var vaga in Model)
+    {
+        <div style="
+            width: 120px;
+            height: 120px;
+            background-color: @(vaga.Ocupada ? "red" : "green");
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+            ">
+            <div>Vaga @vaga.Numero</div>
 
-        @if (vaga.Ocupada)
-        {
-            <div style="font-size: 12px;">
-                @(string.IsNullOrEmpty(vaga.Placa) ? vaga.Chassi : vaga.Placa)
-            </div>
-        }
-    </div>
-}
+            @if (vaga.Ocupada)
+            {
+                <div style="font-size: 12px;">
+                    @(string.IsNullOrEmpty(vaga.Placa) ? vaga.Chassi : vaga.Placa)
+                </div>
+            }
+        </div>
+    }
+
+</div>
+<h3>Veículos sem vaga</h3>
+
+<div style="display: flex; gap: 10px; flex-wrap: wrap;">
+
+    @foreach (var veiculo in ViewBag.VeiculosSemVaga)
+    {
+        <div style="
+            width: 120px;
+            height: 80px;
+            background-color: orange;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+            ">
+            @veiculo
+        </div>
+    }
 
 </div>
