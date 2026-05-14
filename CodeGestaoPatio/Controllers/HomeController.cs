@@ -28,8 +28,9 @@ public class HomeController : Controller
         var vagas = service.ObterVagas();
         ViewBag.VeiculosSemVaga = service.ObterVeiculosSemVaga();
         return View(vagas);
-        
+
     }
+    [HttpPost]
     [HttpPost]
     public IActionResult Validar(OperacaoPatioRequest request)
     {
@@ -47,17 +48,19 @@ public class HomeController : Controller
                 TipoOperacao = request.TipoOperacao.ToString()
             });
         }
-        if (!ModelState.IsValid)
-        {
-            return View("Resultado", new OperacaoPatioResponse
-            {
-                Status = StatusOperacao.BLOQUEADO,
-                Motivo = "Tipo de operação inválido",
-                TipoOperacao = request.TipoOperacao.ToString()
-            });
-        }
+
         var service = new OperacaoService();
-        var resposta = service.Validar(request);
+
+        OperacaoPatioResponse resposta;
+
+        if (request.TipoOperacao == TipoOperacao.ENTRADA_CEGONHA)
+        {
+            resposta = service.Validar(request);
+        }
+        else
+        {
+            resposta = service.ValidarPorPlaca(request.Placa);
+        }
 
         return View("Resultado", resposta);
     }

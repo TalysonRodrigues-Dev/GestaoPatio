@@ -1,3 +1,4 @@
+using System.Reflection.Metadata.Ecma335;
 using CodeGestaoPatio.Models;
 
 namespace CodeGestaoPatio.Services;
@@ -165,5 +166,67 @@ public class OperacaoService
     {
         return veiculosSemVaga;
     }
-  
+
+    private bool VeiculoEstaNoPatioPorPlaca(string placa)
+    {
+        foreach (var vaga in vagas)
+        {
+            if (vaga.Placa == placa)
+            {
+                return true;
+            }
+        }
+
+        if (veiculosSemVaga.Contains(placa))
+        {
+            return true;
+        }
+
+        return false;
+    }
+    public OperacaoPatioResponse ValidarPorPlaca(string placa)
+    {
+        if (string.IsNullOrEmpty(placa))
+        {
+            return new OperacaoPatioResponse
+            {
+                Status = StatusOperacao.BLOQUEADO,
+                Motivo = "Placa não informada",
+                TipoOperacao = "VALIDACAO_PLACA"
+            };
+        }
+
+        if (VeiculoEstaNoPatioPorPlaca(placa))
+        {
+            LiberarVagaPorPlaca(placa);
+
+            return new OperacaoPatioResponse
+            {
+                Status = StatusOperacao.LIBERADO,
+                Motivo = "Saída autorizada",
+                TipoOperacao = "SAIDA_POR_PLACA"
+            };
+        }
+
+        var vaga = OcuparVagaDisponivel(placa, "");
+
+        if (vaga == -1)
+        {
+            veiculosSemVaga.Add(placa);
+
+            return new OperacaoPatioResponse
+            {
+                Status = StatusOperacao.PENDENTE_ALOCACAO,
+                Motivo = "Entrada permitida sem vaga definida",
+                TipoOperacao = "ENTRADA_POR_PLACA"
+            };
+        }
+
+        return new OperacaoPatioResponse
+        {
+            Status = StatusOperacao.LIBERADO,
+            Motivo = $"Entrada autorizada. Direcionar para vaga {vaga}",
+            TipoOperacao = "ENTRADA_POR_PLACA"
+        };
+    }
 }
