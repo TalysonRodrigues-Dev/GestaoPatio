@@ -3,9 +3,16 @@ using CodeGestaoPatio.Models;
 
 namespace CodeGestaoPatio.Services;
 
+
+
 public class OperacaoService
 {
-
+    public static void ResetarEstadoParaTeste()
+    {
+        vagas.Clear();
+        veiculosSemVaga.Clear();
+        veiculoSelecionado = "";
+    }
     private static List<VagaPatio> vagas = new List<VagaPatio>();
 
     private static List<string> veiculosSemVaga = new List<string>();
