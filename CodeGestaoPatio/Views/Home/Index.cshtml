@@ -1,35 +1,130 @@
-﻿<h2>Validação por Placa</h2>
+﻿<div class="container mt-4">
 
-<form action="/Home/Validar" method="post">
-    <input type="hidden" name="TipoOperacao" value="SAIDA_TEST_DRIVE" />
+    <div class="row">
 
-    <div>
-        <label>Placa:</label>
-        <input type="text" name="Placa" />
+        <!-- FORMULÁRIO -->
+        <div class="col-md-8">
+
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4">
+
+                    <h2 class="fw-bold mb-2">
+                        Validação por Placa
+                    </h2>
+
+                    <p class="text-muted mb-4">
+                        Informe a placa do veículo para validar entrada ou saída automática no pátio.
+                    </p>
+
+                    <form action="/Home/Validar" method="post">
+
+                        <input type="hidden"
+                               name="TipoOperacao"
+                               value="SAIDA_TEST_DRIVE" />
+
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold">
+                                Placa
+                            </label>
+
+                            <input type="text"
+                                   name="Placa"
+                                   class="form-control form-control-lg"
+                                   placeholder="Ex: ABC1D23" />
+                        </div>
+
+                        <div class="form-check mb-4">
+
+                            <input class="form-check-input"
+                                   type="checkbox"
+                                   name="AutorizadoDms"
+                                   value="true"
+                                   id="autorizadoDms">
+
+                            <label class="form-check-label"
+                                   for="autorizadoDms">
+
+                                Autorizado no DMS
+                            </label>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-dark btn-lg px-4 rounded-3">
+
+                            Validar operação
+
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- HISTÓRICO -->
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0 rounded-4">
+
+                <div class="card-body p-4">
+
+                    <h4 class="fw-bold mb-3">
+                        Últimas operações
+                    </h4>
+
+                    @foreach (var item in ViewBag.Historico)
+                    {
+                        var cor = "#6c757d";
+
+                        if (item.Status == StatusOperacao.LIBERADO)
+                        {
+                            cor = "#198754";
+                        }
+                        else if (item.Status == StatusOperacao.BLOQUEADO)
+                        {
+                            cor = "#dc3545";
+                        }
+                        else if (item.Status == StatusOperacao.PENDENTE_ALOCACAO)
+                        {
+                            cor = "#fd7e14";
+                        }
+
+                        <div class="border rounded-3 p-3 mb-3">
+
+                            <div class="d-flex justify-content-between">
+
+                                <strong>
+                                    @item.TipoOperacao
+                                </strong>
+
+                                <span style="
+                                    background-color:@cor;
+                                    color:white;
+                                    padding:4px 10px;
+                                    border-radius:10px;
+                                    font-size:12px;
+                                    font-weight:bold;
+                                ">
+                                    @item.Status
+                                </span>
+
+                            </div>
+
+                            <div class="text-muted mt-2" style="font-size:14px;">
+                                @item.Motivo
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <div>
-        <label>Autorizado DMS:</label>
-        <input type="checkbox" name="AutorizadoDms" value="true" />
-    </div>
-
-    <button type="submit">Validar</button>
-</form>
-<script>
-    const select = document.getElementById("tipoOperacao");
-    const blocoTestDrive = document.getElementById("blocoTestDrive");
-    const blocoCegonha = document.getElementById("blocoCegonha");
-
-    select.addEventListener("change", function () {
-        blocoTestDrive.style.display = "none";
-        blocoCegonha.style.display = "none";
-
-        if (this.value === "SAIDA_TEST_DRIVE") {
-            blocoTestDrive.style.display = "block";
-        }
-
-        if (this.value === "ENTRADA_CEGONHA") {
-            blocoCegonha.style.display = "block";
-        }
-    });
-</script>
+</div>

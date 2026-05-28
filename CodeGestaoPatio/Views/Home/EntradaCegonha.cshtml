@@ -1,24 +1,72 @@
-<h2>Entrada de Veículo - Cegonha</h2>
+<div class="container mt-4">
 
-<form action="/Home/Validar" method="post">
+    <div class="card shadow-sm border-0 rounded-4">
 
-    <input type="hidden" name="TipoOperacao" value="ENTRADA_CEGONHA" />
+        <div class="card-body p-4">
 
-    <div>
-        <label>Chassi:</label>
-        <input type="text" name="Chassi" />
+            <h2 class="fw-bold mb-2">
+                Entrada de Veículo - Cegonha
+            </h2>
+
+            <p class="text-muted mb-4">
+                Validação de entrada de veículos vindos da cegonha.
+            </p>
+
+            <form action="/Home/Validar" method="post">
+
+                <input type="hidden"
+                       name="TipoOperacao"
+                       value="ENTRADA_CEGONHA" />
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">
+                        Chassi
+                    </label>
+
+                    <input type="text"
+                           name="Chassi"
+                           class="form-control form-control-lg"
+                           placeholder="Digite o chassi do veículo" />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">
+                        Número da Nota
+                    </label>
+
+                    <input type="text"
+                           name="NumeroNota"
+                           class="form-control form-control-lg"
+                           placeholder="Digite o número da nota" />
+                </div>
+
+                <div class="form-check mb-4">
+
+                    <input class="form-check-input"
+                           type="checkbox"
+                           name="ChecklistConcluido"
+                           value="true"
+                           id="checklistConcluido">
+
+                    <label class="form-check-label"
+                           for="checklistConcluido">
+
+                        Checklist concluído
+                    </label>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-dark btn-lg px-4 rounded-3">
+
+                    Validar Entrada
+
+                </button>
+
+            </form>
+
+        </div>
+
     </div>
 
-    <div>
-        <label>Número da Nota:</label>
-        <input type="text" name="NumeroNota" />
-    </div>
-
-    <div>
-        <label>Checklist concluído:</label>
-        <input type="checkbox" name="ChecklistConcluido" value="true" />
-    </div>
-
-    <button type="submit">Validar Entrada</button>
-
-</form>
+</div>

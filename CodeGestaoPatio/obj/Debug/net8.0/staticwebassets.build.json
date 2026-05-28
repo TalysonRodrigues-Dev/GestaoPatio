@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "dw9OsBtPTw87cD1qbZRGYvsfnMmBi6f2/cpaoyNkC5U=",
+  "Hash": "eHD2OzFigNrvnehpryyEZmhowUg20tJVGcK20iPWiYE=",
   "Source": "CodeGestaoPatio",
   "BasePath": "_content/CodeGestaoPatio",
   "Mode": "Default",
@@ -91,6 +91,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\favicon.ico"
+    },
+    {
+      "Identity": "C:\\gestao_patio\\CodeGestaoPatio\\wwwroot\\images\\logo-nasa.png",
+      "SourceId": "CodeGestaoPatio",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\gestao_patio\\CodeGestaoPatio\\wwwroot\\",
+      "BasePath": "_content/CodeGestaoPatio",
+      "RelativePath": "images/logo-nasa.png",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\images\\logo-nasa.png"
     },
     {
       "Identity": "C:\\gestao_patio\\CodeGestaoPatio\\wwwroot\\js\\site.js",

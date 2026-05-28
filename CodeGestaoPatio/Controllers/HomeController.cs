@@ -16,6 +16,10 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
+        var service = new OperacaoService();
+
+        ViewBag.Historico = service.ObterHistorico();
+
         return View();
     }
     public IActionResult EntradaCegonha()

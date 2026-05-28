@@ -13,6 +13,10 @@
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
+      "Id": "C:\\gestao_patio\\CodeGestaoPatio\\wwwroot\\images\\logo-nasa.png",
+      "PackagePath": "staticwebassets\\images\\logo-nasa.png"
+    },
+    {
       "Id": "C:\\gestao_patio\\CodeGestaoPatio\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
     },

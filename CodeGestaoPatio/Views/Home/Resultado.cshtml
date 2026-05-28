@@ -1,22 +1,238 @@
 @model CodeGestaoPatio.Models.OperacaoPatioResponse
 @using CodeGestaoPatio.Models
 
-<h2>Resultado da Validação</h2>
+@{
+    string corStatus = "#6c757d";
 
-<p><strong>Status:</strong> @Model.Status</p>
-@if (Model.Status == StatusOperacao.LIBERADO)
-{
-    <p style="color: green;"><strong>Status:</strong> @Model.Status</p>
+    if (Model.Status == StatusOperacao.LIBERADO)
+    {
+        corStatus = "#198754";
+    }
+    else if (Model.Status == StatusOperacao.BLOQUEADO)
+    {
+        corStatus = "#dc3545";
+    }
+    else if (Model.Status == StatusOperacao.PENDENTE_ALOCACAO)
+    {
+        corStatus = "#fd7e14";
+    }
 }
-else if (Model.Status == StatusOperacao.BLOQUEADO)
+@if (Model.Status == StatusOperacao.BLOQUEADO)
 {
-    <p style="color: red;"><strong>Status:</strong> @Model.Status</p>
-}
-else if (Model.Status == StatusOperacao.PENDENTE_ALOCACAO)
-{
-    <p style="color: orange;"><strong>Status:</strong> @Model.Status</p>
-}
-<p><strong>Motivo:</strong> @Model.Motivo</p>
-<p><strong>Tipo Operação:</strong> @Model.TipoOperacao</p>
+    <div class="text-center mt-5">
 
-<a href="/Home/Index">Voltar</a>
+        <div style="
+            width: 200px;
+            height: 16px;
+            margin: 0 auto;
+            background: repeating-linear-gradient(
+            45deg,
+            white,
+            white 10px,
+            red 10px,
+            red 20px
+            );
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            ">
+        </div>
+
+        <div class="fw-bold text-danger mt-4 fs-3">
+            Acesso negado
+        </div>
+
+    </div>
+}
+@if (Model.Status == StatusOperacao.PENDENTE_ALOCACAO)
+{
+    <div class="text-center mt-5">
+
+        <div style="
+            width: 90px;
+            height: 90px;
+            background-color: #fd7e14;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: 48px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            ">
+            !
+        </div>
+
+        <div class="fw-bold text-warning mt-4 fs-3">
+            Veículo sem vaga definida
+        </div>
+
+        <div class="text-muted mt-2">
+            Direcionar para área temporária
+        </div>
+
+    </div>
+}
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0 rounded-4">
+
+        <div class="card-body p-5">
+
+            <h2 class="fw-bold mb-4">
+                Resultado da Validação
+            </h2>
+
+            <div class="mb-4">
+
+                <span class="fw-semibold">
+                    Status:
+                </span>
+
+                <span style="
+                    background-color:@corStatus;
+                    color:white;
+                    padding:8px 16px;
+                    border-radius:12px;
+                    font-weight:bold;
+                    margin-left:10px;
+                    ">
+                    @Model.Status
+                </span>
+
+            </div>
+            @if (Model.Status == StatusOperacao.LIBERADO)
+            {
+                <div class="text-center mt-5">
+
+                    <div style="
+                        position: relative;
+                        width: 220px;
+                        height: 120px;
+                        margin: 0 auto;
+                        ">
+
+                        <!-- Poste -->
+                        <div style="
+                            width: 30px;
+                            height: 100px;
+                            background-color: #343a40;
+                            position: absolute;
+                            bottom: 0;
+                            left: 20px;
+                            border-radius: 8px;
+                            ">
+                        </div>
+
+                        <!-- Luz verde -->
+                        <div style="
+                            width: 16px;
+                            height: 16px;
+                            background-color: #198754;
+                            border-radius: 50%;
+                            position: absolute;
+                            top: 10px;
+                            left: 27px;
+                            box-shadow: 0 0 12px #198754;
+                            ">
+                        </div>
+
+                        <!-- Braço da cancela -->
+                        <div id="cancela" style="
+                            width: 160px;
+                            height: 14px;
+                            background: repeating-linear-gradient(
+                            45deg,
+                            white,
+                            white 10px,
+                            red 10px,
+                            red 20px
+                            );
+                            position: absolute;
+                            bottom: 70px;
+                            left: 35px;
+                            border-radius: 8px;
+                            transform-origin: left center;
+                            animation: abrirCancela 2s ease forwards;
+                            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+                            ">
+                        </div>
+
+                    </div>
+
+                    <div class="fw-bold text-success mt-3 fs-4">
+                        Acesso liberado
+                    </div>
+
+                </div>
+            }
+            }
+            <div class="mb-4">
+                <strong class="d-block mb-2 fs-5">Motivo:</strong>
+
+                <div class="alert alert-light border rounded-4 fs-5 mb-0">
+                    @Model.Motivo
+                    @if (Model.Motivo.Contains("vaga"))
+                    {
+                        <div class="text-center mt-4">
+
+                            <div class="text-muted fw-semibold mb-2">
+                                Direcionamento
+                            </div>
+
+                            <div class="display-3 fw-bold text-primary">
+                                @Model.Motivo.Split("vaga ")[1]
+                            </div>
+
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <strong>Tipo da Operação:</strong>
+                <div class="text-muted">
+                    @Model.TipoOperacao
+                </div>
+            </div>
+
+            <a href="/Home/Index" class="btn btn-outline-dark rounded-3 px-4">
+                Voltar
+            </a>
+
+        </div>
+
+    </div>
+    <div class="mt-4 text-muted">
+        Retornando automaticamente em <span id="contador">5</span> segundos...
+    </div>
+
+    <script>
+            let segundos = 10;
+
+            const contador = document.getElementById("contador");
+
+            const intervalo = setInterval(function () {
+                segundos--;
+                contador.textContent = segundos;
+
+                if (segundos <= 0) {
+                    clearInterval(intervalo);
+                    window.location.href = "/Home/Index";
+                }
+            }, 1000);
+    </script>
+
+</div>
+<style>
+    @@keyframes abrirCancela {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(-75deg);
+        }
+    }
+</style>

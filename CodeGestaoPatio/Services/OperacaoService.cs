@@ -1,23 +1,14 @@
-using System.Reflection.Metadata.Ecma335;
 using CodeGestaoPatio.Models;
 
 namespace CodeGestaoPatio.Services;
 
-
-
 public class OperacaoService
 {
-    public static void ResetarEstadoParaTeste()
-    {
-        vagas.Clear();
-        veiculosSemVaga.Clear();
-        veiculoSelecionado = "";
-    }
+    private static List<OperacaoPatioResponse> historico = new List<OperacaoPatioResponse>();
     private static List<VagaPatio> vagas = new List<VagaPatio>();
-
     private static List<string> veiculosSemVaga = new List<string>();
-
     private static string veiculoSelecionado = "";
+
     public OperacaoService()
     {
         if (vagas.Count == 0)
@@ -31,6 +22,35 @@ public class OperacaoService
                 });
             }
         }
+    }
+
+    private void RegistrarHistorico(OperacaoPatioResponse resposta)
+    {
+        historico.Insert(0, resposta);
+
+        if (historico.Count > 5)
+        {
+            historico.RemoveAt(5);
+        }
+    }
+
+    private OperacaoPatioResponse RetornarComHistorico(OperacaoPatioResponse resposta)
+    {
+        RegistrarHistorico(resposta);
+        return resposta;
+    }
+
+    public List<OperacaoPatioResponse> ObterHistorico()
+    {
+        return historico;
+    }
+
+    public static void ResetarEstadoParaTeste()
+    {
+        vagas.Clear();
+        veiculosSemVaga.Clear();
+        historico.Clear();
+        veiculoSelecionado = "";
     }
 
     private int OcuparVagaDisponivel(string placa, string chassi)
@@ -49,6 +69,7 @@ public class OperacaoService
 
         return -1;
     }
+
     private int LiberarVagaPorPlaca(string placa)
     {
         for (int i = 0; i < vagas.Count; i++)
@@ -59,16 +80,18 @@ public class OperacaoService
                 vagas[i].Placa = "";
                 vagas[i].Chassi = "";
 
-                return vagas[i].Numero; // para o loop aqui
+                return vagas[i].Numero;
             }
         }
 
-        return -1; // não encontrou a placa
+        return -1;
     }
+
     public List<VagaPatio> ObterVagas()
     {
         return vagas;
     }
+
     public OperacaoPatioResponse Validar(OperacaoPatioRequest request)
     {
         if (request.TipoOperacao == TipoOperacao.SAIDA_TEST_DRIVE)
@@ -80,95 +103,114 @@ public class OperacaoService
         {
             return ValidarEntradaCegonha(request);
         }
-        return new OperacaoPatioResponse
+
+        var resposta = new OperacaoPatioResponse
         {
             Status = StatusOperacao.BLOQUEADO,
             Motivo = "Tipo de operação não reconhecido",
             TipoOperacao = request.TipoOperacao.ToString()
         };
+
+        return RetornarComHistorico(resposta);
     }
+
     private OperacaoPatioResponse ValidarTestDrive(OperacaoPatioRequest request)
     {
         if (string.IsNullOrEmpty(request.Placa))
         {
-            return new OperacaoPatioResponse
+            var resposta = new OperacaoPatioResponse
             {
                 Status = StatusOperacao.BLOQUEADO,
                 Motivo = "Placa não informada",
                 TipoOperacao = request.TipoOperacao.ToString()
             };
+
+            return RetornarComHistorico(resposta);
         }
+
         if (!request.AutorizadoDms)
         {
-
-            return new OperacaoPatioResponse
+            var resposta = new OperacaoPatioResponse
             {
                 Status = StatusOperacao.BLOQUEADO,
                 Motivo = "Operação sem autorização no DMS",
                 TipoOperacao = request.TipoOperacao.ToString()
             };
-        }
-        LiberarVagaPorPlaca(request.Placa);
-        return new OperacaoPatioResponse
 
+            return RetornarComHistorico(resposta);
+        }
+
+        LiberarVagaPorPlaca(request.Placa);
+
+        var respostaLiberado = new OperacaoPatioResponse
         {
             Status = StatusOperacao.LIBERADO,
             Motivo = "Operação autorizada para Test Drive",
             TipoOperacao = request.TipoOperacao.ToString()
         };
+
+        return RetornarComHistorico(respostaLiberado);
     }
+
     private OperacaoPatioResponse ValidarEntradaCegonha(OperacaoPatioRequest request)
     {
         if (string.IsNullOrEmpty(request.Chassi)
             || !request.ChecklistConcluido
             || string.IsNullOrEmpty(request.NumeroNota))
         {
-            return new OperacaoPatioResponse
+            var resposta = new OperacaoPatioResponse
             {
                 Status = StatusOperacao.BLOQUEADO,
                 Motivo = "Verifique a conclusão de todas as etapas",
                 TipoOperacao = request.TipoOperacao.ToString()
             };
+
+            return RetornarComHistorico(resposta);
         }
+
         var vaga = OcuparVagaDisponivel("", request.Chassi);
 
         if (vaga == -1)
         {
-            return new OperacaoPatioResponse
+            var resposta = new OperacaoPatioResponse
             {
                 Status = StatusOperacao.PENDENTE_ALOCACAO,
                 Motivo = "Entrada permitida sem vaga definida",
                 TipoOperacao = request.TipoOperacao.ToString()
             };
+
+            return RetornarComHistorico(resposta);
         }
 
-        return new OperacaoPatioResponse
+        var respostaLiberado = new OperacaoPatioResponse
         {
             Status = StatusOperacao.LIBERADO,
             Motivo = $"Entrada autorizada. Direcionar para vaga {vaga}",
             TipoOperacao = request.TipoOperacao.ToString()
         };
+
+        return RetornarComHistorico(respostaLiberado);
     }
+
     private bool RemoverDaVagaParaSemVagaPorPlaca(string placa)
     {
         for (int i = 0; i < vagas.Count; i++)
         {
             if (vagas[i].Placa == placa)
             {
-                // guarda o veículo como “sem vaga”
                 veiculosSemVaga.Add(placa);
 
-                // libera a vaga
                 vagas[i].Ocupada = false;
                 vagas[i].Placa = "";
                 vagas[i].Chassi = "";
 
-                return true; // sucesso
+                return true;
             }
         }
 
-        return false; // não encontrou
+        return false;
     }
+
     public List<string> ObterVeiculosSemVaga()
     {
         return veiculosSemVaga;
@@ -191,28 +233,33 @@ public class OperacaoService
 
         return false;
     }
+
     public OperacaoPatioResponse ValidarPorPlaca(string placa)
     {
         if (string.IsNullOrEmpty(placa))
         {
-            return new OperacaoPatioResponse
+            var resposta = new OperacaoPatioResponse
             {
                 Status = StatusOperacao.BLOQUEADO,
                 Motivo = "Placa não informada",
                 TipoOperacao = "VALIDACAO_PLACA"
             };
+
+            return RetornarComHistorico(resposta);
         }
 
         if (VeiculoEstaNoPatioPorPlaca(placa))
         {
             LiberarVagaPorPlaca(placa);
 
-            return new OperacaoPatioResponse
+            var resposta = new OperacaoPatioResponse
             {
                 Status = StatusOperacao.LIBERADO,
                 Motivo = "Saída autorizada",
                 TipoOperacao = "SAIDA_POR_PLACA"
             };
+
+            return RetornarComHistorico(resposta);
         }
 
         var vaga = OcuparVagaDisponivel(placa, "");
@@ -221,19 +268,23 @@ public class OperacaoService
         {
             veiculosSemVaga.Add(placa);
 
-            return new OperacaoPatioResponse
+            var resposta = new OperacaoPatioResponse
             {
                 Status = StatusOperacao.PENDENTE_ALOCACAO,
                 Motivo = "Entrada permitida sem vaga definida",
                 TipoOperacao = "ENTRADA_POR_PLACA"
             };
+
+            return RetornarComHistorico(resposta);
         }
 
-        return new OperacaoPatioResponse
+        var respostaLiberado = new OperacaoPatioResponse
         {
             Status = StatusOperacao.LIBERADO,
             Motivo = $"Entrada autorizada. Direcionar para vaga {vaga}",
             TipoOperacao = "ENTRADA_POR_PLACA"
         };
+
+        return RetornarComHistorico(respostaLiberado);
     }
 }

@@ -10,11 +10,53 @@
     <link rel="stylesheet" href="~/CodeGestaoPatio.styles.css" asp-append-version="true" />
 </head>
 
-<body>
+<body style="background-color: #f4f6f9;">
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark shadow-sm mb-4">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">CodeGestaoPatio</a>
+                <a class="navbar-brand d-flex align-items-center gap-3" asp-area="" asp-controller="Home"
+                   asp-action="Index" style="text-decoration: none;">
+
+                    <div style="line-height: 0.9;">
+
+                        <div style="
+                            font-weight: 900;
+                            font-size: 32px;
+                            letter-spacing: 2px;
+                            color: #ffffff;
+                            ">
+                            NASA
+                        </div>
+
+                        <div style="
+                            font-size: 11px;
+                            font-weight: 600;
+                            color: rgba(255,255,255,0.7);
+                            letter-spacing: 1px;
+                            margin-left: 2px;
+                            ">
+                            GRUPO
+                        </div>
+
+                    </div>
+
+                    <div style="
+                        width: 2px;
+                        height: 42px;
+                        background-color: rgba(255,255,255,0.2);
+                        ">
+                    </div>
+
+                    <div style="
+                        font-size: 18px;
+                        font-weight: 700;
+                        color: white;
+                        letter-spacing: 0.5px;
+                        ">
+                        Gestão Pátio
+                    </div>
+
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
                         aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -22,14 +64,14 @@
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home"
+                            <a class="nav-link text-light" asp-area="" asp-controller="Home"
                                asp-action="EntradaCegonha">Entrada Cegonha</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-controller="Home" asp-action="Patio">
+                            <a class="nav-link text-light" asp-controller="Home" asp-action="Patio">
                                 Pátio
                             </a>
                         </li>
