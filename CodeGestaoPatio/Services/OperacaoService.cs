@@ -234,8 +234,9 @@ public class OperacaoService
         return false;
     }
 
-    public OperacaoPatioResponse ValidarPorPlaca(string placa)
+    public OperacaoPatioResponse ValidarPorPlaca(OperacaoPatioRequest request)
     {
+        var placa = request.Placa;
         if (string.IsNullOrEmpty(placa))
         {
             var resposta = new OperacaoPatioResponse
@@ -257,6 +258,18 @@ public class OperacaoService
                 Status = StatusOperacao.LIBERADO,
                 Motivo = "Saída autorizada",
                 TipoOperacao = "SAIDA_POR_PLACA"
+            };
+
+            return RetornarComHistorico(resposta);
+        }
+        
+        if (!request.AutorizadoDms)
+        {
+            var resposta = new OperacaoPatioResponse
+            {
+                Status = StatusOperacao.BLOQUEADO,
+                Motivo = "Operação sem autorização no DMS",
+                TipoOperacao = "VALIDACAO_PLACA"
             };
 
             return RetornarComHistorico(resposta);

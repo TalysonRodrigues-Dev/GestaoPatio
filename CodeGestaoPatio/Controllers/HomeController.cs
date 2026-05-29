@@ -63,7 +63,7 @@ public class HomeController : Controller
         }
         else
         {
-            resposta = service.ValidarPorPlaca(request.Placa);
+            resposta = service.ValidarPorPlaca(request);
         }
 
         return View("Resultado", resposta);
