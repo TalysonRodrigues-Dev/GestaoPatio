@@ -4,6 +4,8 @@
 @{
     var vagasLivres = Model.Count(v => !v.Ocupada);
     var vagasOcupadas = Model.Count(v => v.Ocupada);
+    var veiculosSemVaga = ViewBag.VeiculosSemVaga as List<string>;
+    var totalSemVaga = veiculosSemVaga.Count;
 }
 
 <div class="container mt-4">
@@ -17,6 +19,7 @@
         <div class="d-flex gap-2">
             <span class="badge bg-success p-3">Livres: @vagasLivres</span>
             <span class="badge bg-danger p-3">Ocupadas: @vagasOcupadas</span>
+            <span class="badge bg-warning text-dark p-3">Sem vaga: @totalSemVaga</span>
         </div>
     </div>
 
@@ -42,7 +45,7 @@
                         border-radius: 18px;
                         font-weight: bold;
                         box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-                    ">
+                        ">
                         <div style="font-size: 18px;">Vaga @vaga.Numero</div>
 
                         @if (vaga.Ocupada)
@@ -50,6 +53,10 @@
                             <div style="font-size: 12px; margin-top: 8px;">
                                 @veiculo
                             </div>
+
+                            <a href="/Home/Mover?veiculo=@veiculo" class="btn btn-light btn-sm rounded-3 mt-2">
+                                Mover
+                            </a>
                         }
                         else
                         {
@@ -75,17 +82,22 @@
                 {
                     <div style="
                         width: 150px;
-                        height: 90px;
+                        height: 110px;
                         background-color: #fd7e14;
                         color: white;
                         display: flex;
+                        flex-direction: column;
                         align-items: center;
                         justify-content: center;
                         border-radius: 16px;
                         font-weight: bold;
                         box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-                    ">
-                        @veiculo
+                        ">
+                        <div>@veiculo</div>
+
+                        <a href="/Home/Mover?veiculo=@veiculo" class="btn btn-light btn-sm rounded-3 mt-2">
+                            Mover
+                        </a>
                     </div>
                 }
 

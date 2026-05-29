@@ -7,6 +7,43 @@ namespace CodeGestaoPatio.Controllers;
 
 public class HomeController : Controller
 {
+    [HttpGet]
+    public IActionResult Mover(string veiculo)
+    {
+        var service = new OperacaoService();
+
+        ViewBag.Veiculo = veiculo;
+        ViewBag.VagasLivres = service.ObterVagas()
+            .Where(v => !v.Ocupada)
+            .ToList();
+
+        return View();
+    }
+    [HttpPost]
+    public IActionResult ConfirmarMovimento(string veiculo, int? numeroVaga)
+    {
+        var service = new OperacaoService();
+
+        if (numeroVaga.HasValue)
+        {
+            service.MoverVeiculoParaVaga(veiculo, numeroVaga.Value);
+        }
+        else
+        {
+            service.MoverVeiculoParaSemVaga(veiculo);
+        }
+
+        return RedirectToAction("Patio");
+    }
+    [HttpPost]
+    public IActionResult MoverParaSemVaga(string placa)
+    {
+        var service = new OperacaoService();
+
+        service.MoverParaSemVaga(placa);
+
+        return RedirectToAction("Patio");
+    }
     private readonly ILogger<HomeController> _logger;
 
     public HomeController(ILogger<HomeController> logger)

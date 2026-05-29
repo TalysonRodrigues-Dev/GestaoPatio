@@ -1,0 +1,63 @@
+@using CodeGestaoPatio.Models
+
+@{
+    var veiculo = ViewBag.Veiculo as string;
+    var vagasLivres = ViewBag.VagasLivres as List<VagaPatio>;
+}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4">
+
+            <h2 class="fw-bold mb-2">Mover Veículo</h2>
+
+            <p class="text-muted mb-4">
+                Escolha o destino para o veículo selecionado.
+            </p>
+
+            <div class="alert alert-light border rounded-4 mb-4">
+                <strong>Veículo:</strong> @veiculo
+            </div>
+
+            <form action="/Home/ConfirmarMovimento" method="post" class="mb-4">
+
+                <input type="hidden" name="veiculo" value="@veiculo" />
+
+                <button type="submit" class="btn btn-warning btn-lg rounded-3">
+                    Mover para sem vaga
+                </button>
+
+            </form>
+
+            <h4 class="fw-bold mb-3">Vagas disponíveis</h4>
+
+            <div class="d-flex flex-wrap gap-3">
+
+                @foreach (var vaga in vagasLivres)
+                {
+                    <form action="/Home/ConfirmarMovimento" method="post">
+
+                        <input type="hidden" name="veiculo" value="@veiculo" />
+                        <input type="hidden" name="numeroVaga" value="@vaga.Numero" />
+
+                        <button type="submit" class="btn btn-success rounded-4"
+                                style="width: 120px; height: 90px; font-weight: bold;">
+                            Vaga @vaga.Numero
+                        </button>
+
+                    </form>
+                }
+
+            </div>
+
+            <div class="mt-4">
+                <a href="/Home/Patio" class="btn btn-outline-dark rounded-3">
+                    Voltar ao Pátio
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</div>

@@ -262,7 +262,7 @@ public class OperacaoService
 
             return RetornarComHistorico(resposta);
         }
-        
+
         if (!request.AutorizadoDms)
         {
             var resposta = new OperacaoPatioResponse
@@ -299,5 +299,46 @@ public class OperacaoService
         };
 
         return RetornarComHistorico(respostaLiberado);
+    }
+    public void MoverParaSemVaga(string placa)
+    {
+        RemoverDaVagaParaSemVagaPorPlaca(placa);
+    }
+    public void MoverVeiculoParaVaga(string veiculo, int numeroVaga)
+    {
+        foreach (var vagaAtual in vagas)
+        {
+            if (vagaAtual.Placa == veiculo || vagaAtual.Chassi == veiculo)
+            {
+                vagaAtual.Ocupada = false;
+                vagaAtual.Placa = "";
+                vagaAtual.Chassi = "";
+                break;
+            }
+        }
+        // remove da lista sem vaga
+        veiculosSemVaga.Remove(veiculo);
+
+        // procura vaga destino
+        var vaga = vagas.FirstOrDefault(v => v.Numero == numeroVaga);
+
+        if (vaga != null && !vaga.Ocupada)
+        {
+            vaga.Ocupada = true;
+
+            // decide se é placa ou chassi
+            if (veiculo.Length <= 8)
+            {
+                vaga.Placa = veiculo;
+            }
+            else
+            {
+                vaga.Chassi = veiculo;
+            }
+        }
+    }
+    public void MoverVeiculoParaSemVaga(string veiculo)
+    {
+        RemoverDaVagaParaSemVagaPorPlaca(veiculo);
     }
 }
