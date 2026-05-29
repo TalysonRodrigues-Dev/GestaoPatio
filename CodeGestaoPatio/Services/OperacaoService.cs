@@ -8,7 +8,22 @@ public class OperacaoService
     private static List<VagaPatio> vagas = new List<VagaPatio>();
     private static List<string> veiculosSemVaga = new List<string>();
     private static string veiculoSelecionado = "";
+    private static List<string> historicoMovimentacao = new List<string>();
 
+    private void RegistrarMovimentacao(string mensagem)
+    {
+        historicoMovimentacao.Insert(0, mensagem);
+
+        if (historicoMovimentacao.Count > 10)
+        {
+            historicoMovimentacao.RemoveAt(10);
+        }
+    }
+
+    public List<string> ObterHistoricoMovimentacao()
+    {
+        return historicoMovimentacao;
+    }
     public OperacaoService()
     {
         if (vagas.Count == 0)
@@ -326,6 +341,8 @@ public class OperacaoService
         {
             vaga.Ocupada = true;
 
+            RegistrarMovimentacao($"{veiculo} movido para vaga {numeroVaga}");
+
             // decide se é placa ou chassi
             if (veiculo.Length <= 8)
             {
@@ -340,5 +357,6 @@ public class OperacaoService
     public void MoverVeiculoParaSemVaga(string veiculo)
     {
         RemoverDaVagaParaSemVagaPorPlaca(veiculo);
+        RegistrarMovimentacao($"{veiculo} movido para sem vaga");
     }
 }

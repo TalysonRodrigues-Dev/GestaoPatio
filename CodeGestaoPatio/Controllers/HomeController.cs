@@ -68,6 +68,7 @@ public class HomeController : Controller
         var service = new OperacaoService();
         var vagas = service.ObterVagas();
         ViewBag.VeiculosSemVaga = service.ObterVeiculosSemVaga();
+        ViewBag.HistoricoMovimentacao = service.ObterHistoricoMovimentacao();
         return View(vagas);
 
     }
