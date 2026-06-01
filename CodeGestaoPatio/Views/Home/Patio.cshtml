@@ -4,16 +4,16 @@
 @{
     var vagasLivres = Model.Count(v => !v.Ocupada);
     var vagasOcupadas = Model.Count(v => v.Ocupada);
-    var veiculosSemVaga = ViewBag.VeiculosSemVaga as List<string>;
+    var veiculosSemVaga = ViewBag.VeiculosSemVaga as List<string> ?? new List<string>();
     var totalSemVaga = veiculosSemVaga.Count;
 }
 
-<div class="container mt-4">
+<div class="container-fluid mt-4">
 
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h2 class="fw-bold mb-1">Mapa do Pátio</h2>
-            <p class="text-muted mb-0">Visualização das vagas e veículos alocados.</p>
+            <p class="text-muted mb-0">Visualização operacional das vagas.</p>
         </div>
 
         <div class="d-flex gap-2">
@@ -23,52 +23,43 @@
         </div>
     </div>
 
-    <div class="row">
+    <div class="row g-3">
 
-        <div class="col-md-8">
+        <div class="col-md-11">
 
             <div class="card shadow-sm border-0 rounded-4 mb-4">
-                <div class="card-body p-4">
+                <div class="card-body p-2">
 
-                    <div class="d-flex flex-wrap gap-3">
+                    <div class="mapa-patio">
+
                         @foreach (var vaga in Model)
                         {
                             var cor = vaga.Ocupada ? "#dc3545" : "#198754";
                             var veiculo = string.IsNullOrEmpty(vaga.Placa) ? vaga.Chassi : vaga.Placa;
 
-                            <div style="
-                                width: 150px;
-                                height: 150px;
-                                background-color: @cor;
-                                color: white;
-                                display: flex;
-                                flex-direction: column;
-                                align-items: center;
-                                justify-content: center;
-                                border-radius: 18px;
-                                font-weight: bold;
-                                box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-                            ">
-                                <div style="font-size: 18px;">Vaga @vaga.Numero</div>
+                            <div class="vaga-mini" onclick="abrirMenuVaga(
+                                '@vaga.Numero',
+                                '@(vaga.Ocupada ? "Ocupada" : "Livre")',
+                                '@vaga.Setor',
+                                '@vaga.Placa',
+                                '@vaga.Chassi'
+                                )" style="background-color:@cor; left:@(vaga.PosicaoX)px; top:@(vaga.PosicaoY)px;">
 
-                                @if (vaga.Ocupada)
-                                {
-                                    <div style="font-size: 12px; margin-top: 8px;">
-                                        @veiculo
-                                    </div>
+                                @vaga.Numero
 
-                                    <a href="/Home/Mover?veiculo=@veiculo" class="btn btn-light btn-sm rounded-3 mt-2">
-                                        Mover
-                                    </a>
-                                }
-                                else
-                                {
-                                    <div style="font-size: 12px; margin-top: 8px;">
-                                        Disponível
-                                    </div>
-                                }
+                                <div class="vaga-tooltip">
+                                    <strong>Vaga @vaga.Numero</strong>
+                                    <div>Status: @(vaga.Ocupada ? "Ocupada" : "Livre")</div>
+
+                                    @if (vaga.Ocupada)
+                                    {
+                                        <div>Veículo: @veiculo</div>
+                                    }
+                                </div>
+
                             </div>
                         }
+
                     </div>
 
                 </div>
@@ -76,24 +67,13 @@
 
             <div class="card shadow-sm border-0 rounded-4">
                 <div class="card-body p-4">
+
                     <h3 class="fw-bold mb-3">Veículos sem vaga</h3>
 
                     <div class="d-flex gap-3 flex-wrap">
-                        @foreach (var veiculo in ViewBag.VeiculosSemVaga)
+                        @foreach (var veiculo in veiculosSemVaga)
                         {
-                            <div style="
-                                width: 150px;
-                                height: 110px;
-                                background-color: #fd7e14;
-                                color: white;
-                                display: flex;
-                                flex-direction: column;
-                                align-items: center;
-                                justify-content: center;
-                                border-radius: 16px;
-                                font-weight: bold;
-                                box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-                            ">
+                            <div class="sem-vaga-card">
                                 <div>@veiculo</div>
 
                                 <a href="/Home/Mover?veiculo=@veiculo" class="btn btn-light btn-sm rounded-3 mt-2">
@@ -102,26 +82,35 @@
                             </div>
                         }
                     </div>
+
                 </div>
             </div>
 
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-1">
 
             <div class="card shadow-sm border-0 rounded-4">
-                <div class="card-body p-4">
+                <div class="card-body p-2 historico-card">
 
-                    <h4 class="fw-bold mb-3">
-                        Histórico de Movimentação
-                    </h4>
+                    <h6 class="fw-bold mb-3">Histórico</h6>
 
                     @foreach (var item in ViewBag.HistoricoMovimentacao)
                     {
-                        <div class="border rounded-3 p-3 mb-3">
-                            <div class="fw-semibold">
-                                @item
+                        <div class="border rounded-3 p-2 mb-2 historico-item">
+
+                            <div class="fw-bold">
+                                @item.Veiculo
                             </div>
+
+                            <div>
+                                @item.Mensagem
+                            </div>
+
+                            <div class="text-muted" style="font-size:10px;">
+                                @item.DataHora.ToString("HH:mm:ss")
+                            </div>
+
                         </div>
                     }
 
@@ -133,3 +122,198 @@
     </div>
 
 </div>
+<div class="modal fade" id="modalVaga" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0 shadow">
+
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Ação da vaga</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body">
+                <p class="text-muted mb-1">Detalhes da vaga</p>
+
+                <h3 class="fw-bold mb-3">
+                    Vaga <span id="modalNumeroVaga"></span>
+                </h3>
+
+                <div class="mb-2"><strong>Status:</strong> <span id="modalStatus"></span></div>
+                <div class="mb-2"><strong>Setor:</strong> <span id="modalSetor"></span></div>
+                <div class="mb-2"><strong>Placa:</strong> <span id="modalPlaca"></span></div>
+                <div class="mb-2"><strong>Chassi:</strong> <span id="modalChassi"></span></div>
+            </div>
+            <hr />
+
+            <h6 class="fw-bold mb-3">Últimas movimentações</h6>
+
+            <div id="modalHistorico" class="modal-historico"></div>
+
+            <div class="modal-footer">
+                <a id="btnMoverVeiculo" class="btn btn-dark rounded-3">
+                    Mover veículo
+                </a>
+
+                <button type="button" class="btn btn-outline-secondary rounded-3" data-bs-dismiss="modal">
+                    Cancelar
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+<script>
+
+    const historicoMovimentacao =
+        @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        ViewBag.HistoricoMovimentacao
+        ));
+
+    function abrirMenuVaga(numero, status, setor, placa, chassi) {
+
+        document.getElementById("modalNumeroVaga").innerText = numero;
+        document.getElementById("modalStatus").innerText = status;
+        document.getElementById("modalSetor").innerText = setor || "-";
+        document.getElementById("modalPlaca").innerText = placa || "-";
+        document.getElementById("modalChassi").innerText = chassi || "-";
+
+        const veiculo = placa || chassi;
+
+        const botaoMover = document.getElementById("btnMoverVeiculo");
+
+        if (veiculo) {
+            botaoMover.style.display = "inline-block";
+            botaoMover.href =
+                "/Home/Mover?veiculo=" + encodeURIComponent(veiculo);
+        }
+        else {
+            botaoMover.style.display = "none";
+        }
+
+        // histórico do veículo
+        const historicoDiv =
+            document.getElementById("modalHistorico");
+
+        historicoDiv.innerHTML = "";
+
+        const historicoVeiculo =
+            historicoMovimentacao.filter(h =>
+                h.Veiculo === veiculo
+            );
+
+        if (historicoVeiculo.length === 0) {
+
+            historicoDiv.innerHTML =
+                "<div class='text-muted'>Sem movimentações.</div>";
+        }
+        else {
+
+            historicoVeiculo.forEach(h => {
+
+                historicoDiv.innerHTML += `
+                    <div class="border rounded-3 p-2 mb-2">
+
+                        <div>${h.Mensagem}</div>
+
+                        <div class="text-muted"
+                             style="font-size:11px;">
+
+                            ${new Date(h.DataHora)
+                        .toLocaleTimeString()}
+                        </div>
+
+                    </div>
+                `;
+            });
+        }
+
+        const modal =
+            new bootstrap.Modal(
+                document.getElementById("modalVaga")
+            );
+
+        modal.show();
+    }
+
+</script>
+<style>
+    .mapa-patio {
+        position: relative;
+        width: 100%;
+        height: 700px;
+        background-color: #1f1f1f;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 2px solid #2c2c2c;
+    }
+
+    .vaga-mini {
+        position: absolute;
+        width: 32px;
+        height: 22px;
+        color: white;
+        font-size: 9px;
+        font-weight: bold;
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: transform 0.15s;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .vaga-mini:hover {
+        transform: scale(1.2);
+        z-index: 999;
+    }
+
+    .vaga-tooltip {
+        display: none;
+        position: absolute;
+        bottom: 28px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #212529;
+        color: white;
+        padding: 10px;
+        border-radius: 10px;
+        width: 180px;
+        font-size: 12px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    .vaga-mini:hover .vaga-tooltip {
+        display: block;
+    }
+
+    .sem-vaga-card {
+        width: 150px;
+        height: 110px;
+        background-color: #fd7e14;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        font-weight: bold;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .historico-card {
+        max-height: 700px;
+        overflow-y: auto;
+    }
+
+    .historico-item {
+        font-size: 11px;
+        word-break: break-word;
+    }
+
+    .modal-historico {
+        max-height: 180px;
+        overflow-y: auto;
+        padding-right: 6px;
+    }
+</style>

@@ -7,4 +7,7 @@ public class VagaPatio
 
     public string Placa { get; set; } = string.Empty;
     public string Chassi { get; set; } = string.Empty;
+    public string Setor { get; set; } = string.Empty;
+    public int PosicaoX { get; set; }
+    public int PosicaoY { get; set; }
 }

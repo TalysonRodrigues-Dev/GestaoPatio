@@ -8,11 +8,17 @@ public class OperacaoService
     private static List<VagaPatio> vagas = new List<VagaPatio>();
     private static List<string> veiculosSemVaga = new List<string>();
     private static string veiculoSelecionado = "";
-    private static List<string> historicoMovimentacao = new List<string>();
+    private static List<HistoricoMovimentacao> historicoMovimentacao
+        = new List<HistoricoMovimentacao>();
 
-    private void RegistrarMovimentacao(string mensagem)
+    private void RegistrarMovimentacao(string veiculo, string mensagem)
     {
-        historicoMovimentacao.Insert(0, mensagem);
+        historicoMovimentacao.Insert(0, new HistoricoMovimentacao
+        {
+            Veiculo = veiculo,
+            Mensagem = mensagem,
+            DataHora = DateTime.Now
+        });
 
         if (historicoMovimentacao.Count > 10)
         {
@@ -20,22 +26,55 @@ public class OperacaoService
         }
     }
 
-    public List<string> ObterHistoricoMovimentacao()
+    public List<HistoricoMovimentacao> ObterHistoricoMovimentacao()
     {
         return historicoMovimentacao;
+    }
+    private void CriarLinhaHorizontal(int numeroInicial, int quantidade, int xInicial, int y)
+    {
+        for (int i = 0; i < quantidade; i++)
+        {
+            vagas.Add(new VagaPatio
+            {
+                Numero = numeroInicial + i,
+                Ocupada = false,
+                PosicaoX = xInicial + (i * 38),
+                PosicaoY = y
+            });
+        }
     }
     public OperacaoService()
     {
         if (vagas.Count == 0)
         {
-            for (int i = 1; i <= 10; i++)
+            CriarLinhaHorizontal(1, 30, 10, 40);
+            CriarLinhaHorizontal(31, 30, 10, 66);
+            CriarLinhaHorizontal(30, 7, 760, 140);
+            CriarLinhaHorizontal(68, 7, 760, 166);
+            CriarLinhaHorizontal(75, 10, 760, 240);
+            CriarLinhaHorizontal(85, 10, 760, 266);
+            CriarLinhaHorizontal(95, 10, 760, 292);
+            CriarLinhaHorizontal(105, 10, 760, 360);
+            CriarLinhaHorizontal(115, 10, 760, 386);
+            CriarLinhaHorizontal(125, 10, 760, 412);
+            CriarLinhaHorizontal(135, 10, 760, 480);
+            CriarLinhaHorizontal(145, 10, 760, 506);
+            CriarLinhaHorizontal(155, 10, 760, 532);
+            CriarLinhaHorizontal(165, 8, 828, 600);
+            CriarLinhaHorizontal(173, 8, 828, 626);
+        }
+    }
+
+    private void CriarVagas(int inicio, int fim, string setor)
+    {
+        for (int i = inicio; i <= fim; i++)
+        {
+            vagas.Add(new VagaPatio
             {
-                vagas.Add(new VagaPatio
-                {
-                    Numero = i,
-                    Ocupada = false
-                });
-            }
+                Numero = i,
+                Setor = setor,
+                Ocupada = false
+            });
         }
     }
 
@@ -137,6 +176,17 @@ public class OperacaoService
             {
                 Status = StatusOperacao.BLOQUEADO,
                 Motivo = "Placa não informada",
+                TipoOperacao = request.TipoOperacao.ToString()
+            };
+
+            return RetornarComHistorico(resposta);
+        }
+        if (!PlacaValida(request.Placa))
+        {
+            var resposta = new OperacaoPatioResponse
+            {
+                Status = StatusOperacao.BLOQUEADO,
+                Motivo = "Formato de placa inválido",
                 TipoOperacao = request.TipoOperacao.ToString()
             };
 
@@ -263,7 +313,17 @@ public class OperacaoService
 
             return RetornarComHistorico(resposta);
         }
+        if (!PlacaValida(request.Placa))
+        {
+            var resposta = new OperacaoPatioResponse
+            {
+                Status = StatusOperacao.BLOQUEADO,
+                Motivo = "Formato de placa inválido",
+                TipoOperacao = request.TipoOperacao.ToString()
+            };
 
+            return RetornarComHistorico(resposta);
+        }
         if (VeiculoEstaNoPatioPorPlaca(placa))
         {
             LiberarVagaPorPlaca(placa);
@@ -341,9 +401,9 @@ public class OperacaoService
         {
             vaga.Ocupada = true;
 
-            RegistrarMovimentacao($"{veiculo} movido para vaga {numeroVaga}");
+            RegistrarMovimentacao(veiculo, $"Movido para vaga {numeroVaga}");
 
-            // decide se é placa ou chassi
+
             if (veiculo.Length <= 8)
             {
                 vaga.Placa = veiculo;
@@ -357,6 +417,17 @@ public class OperacaoService
     public void MoverVeiculoParaSemVaga(string veiculo)
     {
         RemoverDaVagaParaSemVagaPorPlaca(veiculo);
-        RegistrarMovimentacao($"{veiculo} movido para sem vaga");
+        RegistrarMovimentacao(veiculo, "Movido para sem vaga");
+    }
+    private bool PlacaValida(string placa)
+    {
+        placa = placa.Trim().ToUpper();
+
+        // Placa antiga: ABC1234
+        // Mercosul: ABC1D23
+        return System.Text.RegularExpressions.Regex.IsMatch(
+            placa,
+            @"^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$"
+        );
     }
 }
