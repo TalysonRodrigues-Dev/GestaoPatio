@@ -104,6 +104,9 @@
             </div>
             @if (Model.Status == StatusOperacao.LIBERADO)
             {
+                <a href="/Home/Mover?veiculo=@Model.Veiculo" class="btn btn-warning btn-lg rounded-3">
+                    Mover veículo
+                </a>
                 <div class="text-center mt-5">
 
                     <div style="

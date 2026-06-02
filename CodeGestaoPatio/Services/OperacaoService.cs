@@ -109,7 +109,7 @@ public class OperacaoService
 
     private int OcuparVagaDisponivel(string placa, string chassi)
     {
-        for (int i = 0; i < vagas.Count; i++)
+        for (int i = vagas.Count - 1; i >= 0; i--)
         {
             if (!vagas[i].Ocupada)
             {
