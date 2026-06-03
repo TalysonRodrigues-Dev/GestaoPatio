@@ -360,7 +360,8 @@ public class OperacaoService
             {
                 Status = StatusOperacao.PENDENTE_ALOCACAO,
                 Motivo = "Entrada permitida sem vaga definida",
-                TipoOperacao = "ENTRADA_POR_PLACA"
+                TipoOperacao = "ENTRADA_POR_PLACA",
+                Veiculo = placa
             };
 
             return RetornarComHistorico(resposta);
@@ -370,7 +371,8 @@ public class OperacaoService
         {
             Status = StatusOperacao.LIBERADO,
             Motivo = $"Entrada autorizada. Direcionar para vaga {vaga}",
-            TipoOperacao = "ENTRADA_POR_PLACA"
+            TipoOperacao = "ENTRADA_POR_PLACA",
+            Veiculo = placa
         };
 
         return RetornarComHistorico(respostaLiberado);
@@ -381,6 +383,7 @@ public class OperacaoService
     }
     public void MoverVeiculoParaVaga(string veiculo, int numeroVaga)
     {
+
         foreach (var vagaAtual in vagas)
         {
             if (vagaAtual.Placa == veiculo || vagaAtual.Chassi == veiculo)

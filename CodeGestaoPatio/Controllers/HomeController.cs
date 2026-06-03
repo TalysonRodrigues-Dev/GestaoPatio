@@ -13,9 +13,7 @@ public class HomeController : Controller
         var service = new OperacaoService();
 
         ViewBag.Veiculo = veiculo;
-        ViewBag.VagasLivres = service.ObterVagas()
-            .Where(v => !v.Ocupada)
-            .ToList();
+        ViewBag.Vagas = service.ObterVagas();
 
         return View();
     }
