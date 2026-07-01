@@ -62,6 +62,18 @@ public class OperacaoService
             CriarLinhaHorizontal(155, 10, 760, 532);
             CriarLinhaHorizontal(165, 8, 828, 600);
             CriarLinhaHorizontal(173, 8, 828, 626);
+
+            // Oficina - 50 posições
+            CriarLinhaOficina(181, 5, 120, 360);
+            CriarLinhaOficina(186, 5, 120, 420);
+            CriarLinhaOficina(191, 5, 120, 480);
+            CriarLinhaOficina(196, 5, 120, 540);
+            CriarLinhaOficina(201, 5, 120, 600);
+            CriarLinhaOficina(206, 5, 120, 660);
+            CriarLinhaOficina(211, 5, 420, 420);
+            CriarLinhaOficina(216, 5, 420, 480);
+            CriarLinhaOficina(221, 5, 420, 540);
+            CriarLinhaOficina(226, 5, 420, 600);
         }
     }
 
@@ -432,5 +444,25 @@ public class OperacaoService
             placa,
             @"^[A-Z]{3}[0-9][A-Z0-9][0-9]{2}$"
         );
+    }
+    private static List<string> veiculosOficina = new List<string>();
+
+    public List<string> ObterVeiculosOficina()
+    {
+        return veiculosOficina;
+    }
+    private void CriarLinhaOficina(int numeroInicial, int quantidade, int xInicial, int y)
+    {
+        for (int i = 0; i < quantidade; i++)
+        {
+            vagas.Add(new VagaPatio
+            {
+                Numero = numeroInicial + i,
+                Ocupada = false,
+                EhOficina = true,
+                PosicaoX = xInicial + (i * 60),
+                PosicaoY = y
+            });
+        }
     }
 }

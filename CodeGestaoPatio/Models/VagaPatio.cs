@@ -10,4 +10,5 @@ public class VagaPatio
     public string Setor { get; set; } = string.Empty;
     public int PosicaoX { get; set; }
     public int PosicaoY { get; set; }
+    public bool EhOficina { get; set; }
 }
