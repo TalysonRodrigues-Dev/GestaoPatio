@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🚗 Sistema de Gestão de Pátio
 
 Sistema desenvolvido em **ASP.NET Core MVC** para simular o gerenciamento operacional de um pátio de veículos, inspirado em processos utilizados em concessionárias.
@@ -122,3 +123,7 @@ LinkedIn: *(https://www.linkedin.com/in/talyson-rodrigues-desenvolvedor/)*
 GitHub: *(https://github.com/TalysonRodrigues-Dev/)*
 
 ---
+=======
+# GestaoPatio
+Sistema de gestão de pátio desenvolvido em ASP.NET Core MVC para simulação de operações de concessionárias.
+>>>>>>> 759148b2d84fae2b70f28500fc2310300c4577a2
