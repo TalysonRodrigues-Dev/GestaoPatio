@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # 🚗 Sistema de Gestão de Pátio
 
 Sistema desenvolvido em **ASP.NET Core MVC** para simular o gerenciamento operacional de um pátio de veículos, inspirado em processos utilizados em concessionárias.
